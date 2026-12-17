@@ -1,0 +1,10 @@
+# Dependencies
+node_modules/
+
+# WebStorm / JetBrains IDE files
+.idea/
+
+# Environment variables
+.env
+.env.*
+!.env.example
