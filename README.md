@@ -9,6 +9,13 @@ common documentation issues before publication.
 Reduce manual documentation review efforts by automating
 content validation and quality checks.
 
+## Implemented Features
+
+- Read Markdown files from a specified directory.
+- Detect empty documents.
+- Validate required documentation headings.
+- Collect and return individual validation errors.
+
 ## Planned Features
 
 - Required section validation
