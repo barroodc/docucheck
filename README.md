@@ -15,6 +15,10 @@ content validation and quality checks.
 - Detect empty documents.
 - Validate required documentation headings.
 - Collect and return individual validation errors.
+- Read and parse JSON documentation metadata.
+- Validate required metadata fields and values.
+- Identify metadata referencing nonexistent documents.
+- Detect repeated document IDs.
 
 ## Planned Features
 
