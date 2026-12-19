@@ -16,5 +16,4 @@ npm run validate
 ## Related Documentation
 
 - [Installation](./installation.md)
-- [API Reference](api-reference.md)
 - [Node.js](https://nodejs.org/)

@@ -27,6 +27,9 @@ content validation and quality checks.
 - Generates structured audit reports with detailed findings.
 - Identifies affected documents and actionable error messages.
 - Returns CLI exit codes for automated validation workflows.
+- Supports custom documentation directories through CLI arguments.
+- Separates valid documentation from intentionally invalid demonstration fixtures.
+- Automates testing and documentation validation through GitHub Actions.
 
 ## Planned Features
 
@@ -58,3 +61,19 @@ Run the complete test suite:
 ```sh
 npm test
 ```
+
+## Demonstration
+
+Validate the main documentation:
+
+```sh
+npm run validate
+```
+
+Run validation against intentionally invalid documentation:
+
+```sh
+npm run validate -- ./examples/invalid-docs
+```
+
+The invalid demonstration dataset contains nine intentional errors and returns exit code 1.
