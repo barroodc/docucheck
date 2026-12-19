@@ -23,6 +23,10 @@ content validation and quality checks.
 - Normalizes relative Markdown file references.
 - Detects broken internal documentation links.
 - Excludes external URLs from internal link validation.
+- Aggregates validation statistics across all categories.
+- Generates structured audit reports with detailed findings.
+- Identifies affected documents and actionable error messages.
+- Returns CLI exit codes for automated validation workflows.
 
 ## Planned Features
 

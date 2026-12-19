@@ -4,6 +4,7 @@ import { readMetadata } from "./metadataReader.js";
 import { validateMetadata } from "./metadataValidator.js";
 import { validateDuplicateIds } from "./duplicateValidator.js";
 import { validateLinks } from "./linkValidator.js";
+import { generateReport, formatReport } from "./reportGenerator.js";
 
 const documents = readDocuments("./docs");
 const metadataRecords = readMetadata("./docs/metadata.json");
@@ -22,14 +23,12 @@ const linkedResults = documents.map(doc =>
     validateLinks(doc, documentFileNames)
 );
 
-console.log("Document validation:");
-console.log(documentResults);
+const report = generateReport(
+    documentResults,
+    metadataResults,
+    duplicateResults,
+    linkedResults
+);
 
-console.log("Metadata validation:");
-console.log(metadataResults);
-
-console.log("Duplicate ID validation:");
-console.log(duplicateResults);
-
-console.log("Linked validation:");
-console.log(linkedResults);
+console.log(formatReport(report));
+process.exitCode = report.isValid ? 0 : 1;
