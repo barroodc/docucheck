@@ -19,6 +19,10 @@ content validation and quality checks.
 - Validate required metadata fields and values.
 - Identify metadata referencing nonexistent documents.
 - Detect repeated document IDs.
+- Extracts inline Markdown links.
+- Normalizes relative Markdown file references.
+- Detects broken internal documentation links.
+- Excludes external URLs from internal link validation.
 
 ## Planned Features
 
