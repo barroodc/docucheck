@@ -17,3 +17,4 @@ npm run validate
 
 - [Installation](./installation.md)
 - [Node.js](https://nodejs.org/)
+- [Troubleshooting](troubleshooting.md)
