@@ -1,79 +1,176 @@
+
 # DocuCheck
 
-DocuCheck is a documentation quality automation tool built
-with JavaScript and Node.js. It is designed to identify
-common documentation issues before publication.
+An automated documentation quality validation tool built with Node.js. DocuCheck identifies structural inconsistencies, invalid metadata, duplicate document identifiers, and broken internal links within Markdown documentation.
 
-## Project Objective
+The project combines technical documentation, validation logic, automated testing, and continuous integration to demonstrate how documentation quality checks can be incorporated into a Git-based development workflow.
 
-Reduce manual documentation review efforts by automating
-content validation and quality checks.
+## Features
 
-## Implemented Features
+- **Document structure validation:** Detects empty documents and missing required sections.
+- **Metadata validation:** Checks required JSON fields and verifies referenced documents exist.
+- **Duplicate ID detection:** Identifies duplicate document identifiers.
+- **Internal link validation:** Detects broken references to Markdown documents.
+- **Audit reporting:** Generates summary statistics and actionable findings.
+- **CLI integration:** Supports custom documentation directories and automated exit codes.
+- **Automated testing:** Includes 28 unit and integration tests.
+- **Continuous integration:** Runs tests and documentation validation through GitHub Actions.
 
-- Read Markdown files from a specified directory.
-- Detect empty documents.
-- Validate required documentation headings.
-- Collect and return individual validation errors.
-- Read and parse JSON documentation metadata.
-- Validate required metadata fields and values.
-- Identify metadata referencing nonexistent documents.
-- Detect repeated document IDs.
-- Extracts inline Markdown links.
-- Normalizes relative Markdown file references.
-- Detects broken internal documentation links.
-- Excludes external URLs from internal link validation.
-- Aggregates validation statistics across all categories.
-- Generates structured audit reports with detailed findings.
-- Identifies affected documents and actionable error messages.
-- Returns CLI exit codes for automated validation workflows.
-- Supports custom documentation directories through CLI arguments.
-- Separates valid documentation from intentionally invalid demonstration fixtures.
-- Automates testing and documentation validation through GitHub Actions.
+## Getting Started
 
-## Planned Features
+### Requirements
 
-- Required section validation
-- Broken internal link detection
-- Metadata validation
-- Duplicate document detection
-- Automated quality reporting
-- Unit and integration testing
-- CI/CD integration
-
-## Technologies
-
-- JavaScript
-- Node.js
+- Node.js 24
 - Git
-- GitHub Actions
 
-## Project Status
+DocuCheck uses built-in Node.js modules and requires no external npm dependencies.
 
-Currently in development.
+### Setup
 
-## Automated Testing
-
-DocuCheck includes 28 automated unit and integration tests covering document reading, validation, metadata, duplicate IDs, internal links, reporting, and CLI exit codes.
-
-Run the complete test suite:
-
-```sh
-npm test
+```bash
+git clone https://github.com/barroodc/docucheck.git
+cd docucheck
 ```
 
-## Demonstration
+### Validate Documentation
 
-Validate the main documentation:
-
-```sh
+```bash
 npm run validate
 ```
 
-Run validation against intentionally invalid documentation:
+By default, DocuCheck validates the documentation in `./docs`.
 
-```sh
+To validate a different documentation directory:
+
+```bash
+npm run validate -- ./path/to/documentation
+```
+
+The specified directory must contain Markdown documents and a `metadata.json` file.
+
+## Demonstration
+
+Run DocuCheck against the intentionally invalid sample documentation:
+
+```bash
 npm run validate -- ./examples/invalid-docs
 ```
 
-The invalid demonstration dataset contains nine intentional errors and returns exit code 1.
+Expected summary:
+
+```text
+Documents scanned: 5
+Metadata records: 6
+
+Document structure errors: 4
+Metadata errors:           3
+Duplicate ID errors:       1
+Broken internal links:     1
+
+Total errors: 9
+Validation status: FAILED
+```
+
+The detailed findings identify affected documents and provide individual error messages to support remediation.
+
+### Exit Codes
+
+| Code | Meaning |
+| --- | --- |
+| 0 | Documentation passed validation |
+| 1 | Documentation failed validation |
+
+## Documentation Requirements
+
+Markdown documents must contain the following sections:
+
+- Overview
+- Instructions
+- Example
+
+Each metadata record must contain the following fields:
+
+```json
+{
+    "id": "DOC-001",
+    "fileName": "installation.md",
+    "title": "Installation",
+    "version": "1.0"
+}
+```
+
+Required metadata fields must be non-empty strings. Document identifiers must be unique, and referenced Markdown files must exist.
+
+## Architecture
+
+```text
+Markdown documents + JSON metadata
+                |
+         File readers
+                |
+          Validators
+                |
+        Report generator
+                |
+       CLI output + exit code
+```
+
+DocuCheck separates file reading, validation, reporting, and application orchestration into independent modules to improve maintainability and testability.
+
+## Repository Structure
+
+```text
+docucheck/
+├── .github/
+│   └── workflows/
+│       └── validation.yml
+├── docs/
+├── examples/
+│   └── invalid-docs/
+├── src/
+│   ├── documentReader.js
+│   ├── documentValidator.js
+│   ├── metadataReader.js
+│   ├── metadataValidator.js
+│   ├── duplicateValidator.js
+│   ├── linkValidator.js
+│   ├── reportGenerator.js
+│   └── index.js
+├── tests/
+├── package.json
+└── README.md
+```
+
+## Automated Testing
+
+Run the complete test suite:
+
+```bash
+npm test
+```
+
+The test suite includes 28 automated tests covering successful validation, invalid inputs, edge cases, file reading, report generation, and CLI behavior.
+
+## Continuous Integration
+
+GitHub Actions automatically executes the test suite and validates documentation when pull requests target `main` or changes are pushed to `main`.
+
+A controlled demonstration of a failed validation check followed by a successful corrective commit is available in [Pull Request #8](https://github.com/barroodc/docucheck/pull/8).
+
+## Current Scope and Limitations
+
+- Supports Markdown documents stored directly within a documentation directory.
+- Uses a predefined set of required document sections.
+- Validates basic inline Markdown file references.
+- Does not verify external URL availability or heading anchors.
+- Validates existing metadata records but does not enforce metadata coverage for every document.
+
+## Technology Stack
+
+- JavaScript
+- Node.js
+- Markdown
+- JSON
+- Git and GitHub
+- GitHub Actions
+- Node.js built-in test runner
