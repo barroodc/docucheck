@@ -12,26 +12,9 @@
     "version": "1.0"
   },
   {
-    "id": "DOC-001",
+    "id": "DOC-003",
     "fileName": "troubleshooting.md",
     "title": "Troubleshooting",
-    "version": "1.0"
-  },
-  {
-    "id": "DOC-004",
-    "fileName": "empty.md",
-    "title": "",
-    "version": "1.0"
-  },
-  {
-    "id": "DOC-005",
-    "fileName": "incomplete.md",
-    "title": "Incomplete Document"
-  },
-  {
-    "id": "DOC-006",
-    "fileName": "api-reference.md",
-    "title": "API Reference",
     "version": "1.0"
   }
 ]

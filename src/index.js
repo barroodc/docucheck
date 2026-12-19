@@ -5,9 +5,14 @@ import { validateMetadata } from "./metadataValidator.js";
 import { validateDuplicateIds } from "./duplicateValidator.js";
 import { validateLinks } from "./linkValidator.js";
 import { generateReport, formatReport } from "./reportGenerator.js";
+import path from "node:path";
 
-const documents = readDocuments("./docs");
-const metadataRecords = readMetadata("./docs/metadata.json");
+const directoryPath = process.argv[2] ?? "./docs";
+
+const documents = readDocuments(directoryPath);
+const metadataRecords = readMetadata(
+    path.join(directoryPath, "metadata.json")
+);
 
 const documentFileNames = documents.map(doc => doc.fileName);
 
