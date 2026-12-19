@@ -48,3 +48,13 @@ content validation and quality checks.
 ## Project Status
 
 Currently in development.
+
+## Automated Testing
+
+DocuCheck includes 28 automated unit and integration tests covering document reading, validation, metadata, duplicate IDs, internal links, reporting, and CLI exit codes.
+
+Run the complete test suite:
+
+```sh
+npm test
+```
