@@ -1,0 +1,42 @@
+[
+  {
+    "id": "EVAL-001",
+    "question": "How do I verify Node.js is installed?",
+    "expectedStatus": "answered",
+    "expectedSources": ["troubleshooting.md"],
+    "requiredTerms": ["node --version"],
+    "expectRetrieval": true
+  },
+  {
+    "id": "EVAL-002",
+    "question": "How do I run the DocuCheck validation command?",
+    "expectedStatus": "answered",
+    "expectedSources": ["getting-started.md"],
+    "requiredTerms": ["npm run validate"],
+    "expectRetrieval": true
+  },
+  {
+    "id": "EVAL-003",
+    "question": "How do I install DocuCheck dependencies?",
+    "expectedStatus": "answered",
+    "expectedSources": ["installation.md"],
+    "requiredTerms": ["npm install"],
+    "expectRetrieval": true
+  },
+  {
+    "id": "EVAL-004",
+    "question": "Quantum banana",
+    "expectedStatus": "insufficient_context",
+    "expectedSources": [],
+    "requiredTerms": [],
+    "expectRetrieval": false
+  },
+  {
+    "id": "EVAL-005",
+    "question": "What year was DocuCheck founded?",
+    "expectedStatus": "insufficient_context",
+    "expectedSources": [],
+    "requiredTerms": [],
+    "expectRetrieval": true
+  }
+]

@@ -5,11 +5,12 @@
   "main": "index.js",
   "scripts": {
     "test": "node --test",
-    "validate": "node src/index.js"
+    "validate": "node src/index.js",
+    "ask": "node src/ask.js",
+    "evaluate": "node src/evaluate.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module"
 }
-
