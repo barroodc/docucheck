@@ -33,6 +33,7 @@ The goal is to reduce manual review effort while maintaining visibility into val
 - REST API integration with the existing Node.js backend.
 - Displays generated answers, cited sources, retrieved documents, and errors.
 - Handles empty input, unavailable documentation, and connection failures.
+- Responsive layout that adjusts to changes in window width.
 
 ### Testing and Automation
 
@@ -191,6 +192,10 @@ If retrieval returns no relevant documents, DocuCheck skips the API request enti
 ## FileMaker Pro Integration
 
 I built a FileMaker Pro interface to make DocuCheck's documentation assistant accessible outside the command line. The integration communicates with a local REST API and reuses the existing document retrieval, AI generation, and answer validation logic.
+
+![DocuCheck FileMaker Pro interface displaying a validated answer and supporting documentation sources.](integrations/filemaker/images/docucheck-interface.png)
+
+*DocuCheck retrieving documentation and displaying a validated AI-generated answer through FileMaker Pro.*
 
 ### Setup
 
