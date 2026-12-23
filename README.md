@@ -27,9 +27,16 @@ The goal is to reduce manual review effort while maintaining visibility into val
 - **Failure handling:** Handles missing credentials, unsuccessful HTTP requests, incomplete responses, malformed JSON, and network failures.
 - **Evaluation framework:** Measures retrieval, response status, source attribution, and required answer content against predefined evaluation criteria.
 
+### FileMaker Integration
+
+- A FileMaker Pro interface for submitting documentation questions.
+- REST API integration with the existing Node.js backend.
+- Displays generated answers, cited sources, retrieved documents, and errors.
+- Handles empty input, unavailable documentation, and connection failures.
+
 ### Testing and Automation
 
-- 51 automated unit and integration tests.
+- 64 automated unit and integration tests.
 - A separate live AI evaluation suite.
 - GitHub Actions integration for automated testing and documentation validation.
 
@@ -181,6 +188,81 @@ If retrieval returns no relevant documents, DocuCheck skips the API request enti
 | 0 | Question answered or insufficient context identified |
 | 1 | Invalid input, execution failure, or rejected AI response |
 
+## FileMaker Pro Integration
+
+I built a FileMaker Pro interface to make DocuCheck's documentation assistant accessible outside the command line. The integration communicates with a local REST API and reuses the existing document retrieval, AI generation, and answer validation logic.
+
+### Setup
+
+1. Install Claris FileMaker Pro.
+2. Configure your OpenAI API key as described in the API Configuration section.
+3. Start the DocuCheck API server from the repository root:
+
+```bash
+npm run serve
+```
+
+4. Create a working copy of `integrations/filemaker/DocuCheck.fmp12` outside the repository.
+5. Open the working copy in FileMaker Pro.
+6. Create a new record if the database is empty.
+7. Enter a documentation question and click **Search**.
+
+Keep the Node.js server running while using the FileMaker interface.
+
+The repository includes a record-free FileMaker template so users can create their own working copies without modifying the original file.
+
+### REST API Endpoints
+
+The API runs locally at `http://127.0.0.1:3100`.
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/health` | Confirms API availability |
+| POST | `/ask` | Submits a documentation question |
+
+To submit a question directly to the API:
+
+```bash
+curl -X POST http://127.0.0.1:3100/ask \
+  -H "Content-Type: application/json" \
+  -d '{"question":"How do I verify Node.js is installed?"}'
+```
+
+The API validates incoming requests, rejects malformed JSON, enforces an 8 KB request body limit, and returns structured JSON responses.
+
+### Response Handling
+
+| Status | Meaning |
+| --- | --- |
+| `answered` | The generated answer passed validation. |
+| `insufficient_context` | The available documentation does not support an answer. |
+| `error` | The request or answer generation process failed. |
+
+The FileMaker interface displays generated answers, response statuses, cited sources, retrieved sources, and errors. Previous results are cleared before each new request.
+
+### Manual Integration Testing
+
+I tested the FileMaker integration against the following scenarios:
+
+| Test Scenario | Result |
+| --- | --- |
+| Supported documentation question | Passed |
+| Question with no relevant documents | Passed |
+| Empty question | Passed |
+| API server unavailable | Passed |
+| Successful request after restarting the server | Passed |
+
+### Security and Limitations
+
+- The API listens only on the local loopback interface.
+- Requests with unexpected host headers or browser origins are rejected.
+- The OpenAI API key remains in the Node.js environment and is not stored in FileMaker.
+- The integration is intended for local demonstrations and does not implement production-level authentication.
+- The server must be restarted after changes to the source documentation.
+- AI-generated answers should still be reviewed against their cited sources.
+
+
+
 ## Documentation Requirements
 
 Markdown documents must contain the following second-level headings:
@@ -289,14 +371,15 @@ Run the complete test suite:
 npm test
 ```
 
-The current test suite contains 51 automated tests:
+The current test suite contains 64 automated tests:
 
 | Test Area | Tests |
-| --- | ---: |
-| Documentation validation and CLI integration | 28 |
-| AI retrieval, validation, orchestration, and evaluation | 16 |
-| LLM client and simulated HTTP failures | 7 |
-| Total | 51 |
+| --- |------:|
+| Documentation validation and CLI integration |    28 |
+| AI retrieval, validation, orchestration, and evaluation |    16 |
+| LLM client and simulated HTTP failures |     7 |
+| REST API integration | 13 |
+| Total |    64 |
 
 The AI tests use dependency injection and mocked HTTP responses to test successful requests, invalid citations, missing credentials, API failures, malformed responses, and network errors without making live API requests.
 
@@ -328,6 +411,9 @@ docucheck/
 │   ├── invalid-docs/
 │   └── ai-evaluation/
 │       └── questions.json
+├── integrations/
+│   └── filemaker/
+│       └── DocuCheck.fmp12
 ├── src/
 │   ├── documentReader.js
 │   ├── documentValidator.js
@@ -344,11 +430,18 @@ docucheck/
 │   ├── aiAssistant.js
 │   ├── answerEvaluator.js
 │   ├── ask.js
-│   └── evaluate.js
+│   ├── evaluate.js
+│   ├── apiServer.js
+│   └── server.js
 ├── tests/
+│   ├── aiPipeline.test.js
+│   ├── apiServer.test.js
+│   ├── llmClient.test.js
+│   └── ...
 ├── package.json
 └── README.md
 ```
+
 
 ## Current Scope and Limitations
 
@@ -383,6 +476,8 @@ docucheck/
 
 - JavaScript
 - Node.js
+- Claris FileMaker Pro
+- REST APIs and HTTP
 - OpenAI Responses API
 - JSON and JSON Schema
 - Markdown
