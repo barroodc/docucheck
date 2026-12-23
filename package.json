@@ -7,7 +7,8 @@
     "test": "node --test",
     "validate": "node src/index.js",
     "ask": "node src/ask.js",
-    "evaluate": "node src/evaluate.js"
+    "evaluate": "node src/evaluate.js",
+    "serve": "node src/server.js"
   },
   "keywords": [],
   "author": "",
